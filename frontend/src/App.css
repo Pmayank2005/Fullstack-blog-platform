@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* Base Glass Effect - Reusable foundation */
+.glass-base {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glass Card - Primary card component */
+.glass-card {
+  background: var(--color-glass-surface);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+}
+
+:root.light .glass-card {
+  background: var(--color-glass-surface);
+  border-color: var(--color-glass-border);
+}
+
+.glass-card:hover {
+  border-color: var(--color-primary);
+  background: var(--glass-surface-elevated);
+  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.1);
+}
+
+:root.light .glass-card:hover {
+  background: var(--glass-surface-elevated);
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.08);
+}
+
+/* Glass Panel - Larger containers */
+.glass-panel {
+  background: var(--color-glass-surface);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1.5rem;
+}
+
+:root.light .glass-panel {
+  background: var(--color-glass-surface);
+  border-color: var(--color-glass-border);
+}
+
+.glass-panel:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 16px 40px rgba(139, 92, 246, 0.12);
+}
+
+/* Glass Navbar - Navigation bar */
+.glass-navbar {
+  background: var(--color-glass-surface);
+  border-bottom: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+:root.light .glass-navbar {
+  background: var(--color-glass-surface);
+  border-bottom-color: var(--color-glass-border);
+}
+
+/* Glass Input - Form inputs */
+.glass-input {
+  background: var(--color-glass-surface);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--color-text-primary);
+  transition: all 0.2s ease;
+}
+
+:root.light .glass-input {
+  background: var(--color-glass-surface);
+  border-color: var(--color-glass-border);
+  color: var(--color-text-primary);
+}
+
+.glass-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.glass-input:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Glass Button - Call-to-action buttons */
+.glass-button {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.2);
+}
+
+.glass-button:hover {
+  box-shadow: 0 12px 32px rgba(139, 92, 246, 0.3);
+  transform: translateY(-2px);
+}
+
+.glass-button:active {
+  transform: translateY(0);
+}
+
+/* Glass Dropdown - Dropdown menus */
+.glass-dropdown {
+  background: var(--color-glass-surface);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+:root.light .glass-dropdown {
+  background: var(--color-glass-surface);
+  border-color: var(--color-glass-border);
+}
+
+/* Glass Modal - Modal overlay */
+.glass-modal {
+  background: var(--color-glass-surface);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+:root.light .glass-modal {
+  background: var(--color-glass-surface);
+  border-color: var(--color-glass-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* ──────────────────────────────────────────────────────────
+   ANIMATIONS & TRANSITIONS
+   ────────────────────────────────────────────────────────── */
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Slide Up Animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+/* Slide Down Animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.4s ease-out forwards;
+}
+
+/* Scale In Animation */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+/* Blur In Animation */
+@keyframes blurIn {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.animate-blur-in {
+  animation: blurIn 0.4s ease-out forwards;
+}
+
+/* Glass Shimmer - Subtle gradient animation */
+@keyframes glassShimmer {
+  0%, 100% {
+    background-position: 200% center;
+  }
+  50% {
+    background-position: -200% center;
+  }
+}
+
+.animate-glass-shimmer {
+  animation: glassShimmer 8s ease-in-out infinite;
+  background-size: 200% 100%;
+}
+
+/* Hover Float - Subtle elevation on hover */
+.hover-float:hover {
+  transform: translateY(-4px);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus Ring - Better focus states */
+.focus-ring:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+:root.light .focus-ring:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ──────────────────────────────────────────────────────────
+   UTILITY CLASSES
+   ────────────────────────────────────────────────────────── */
+
+/* Content Container Utilities */
+.container-symmetric {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Link Underline Animation */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Select Dropdown Arrow */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+
+:root.light select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border-dark, rgba(71, 85, 105, 0.5));
+  border-radius: 4px;
+}
+
+:root.light ::-webkit-scrollbar-thumb {
+  background: var(--glass-border-light, rgba(203, 213, 225, 0.4));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Toast Overrides */
+[data-sonner-toast],
+.go2072408551 {
+  font-family: var(--font-sans) !important;
+}

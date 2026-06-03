@@ -1,0 +1,44 @@
+{
+  "name": "blog-platform-api",
+  "version": "1.0.0",
+  "description": "Production-grade Blog Platform REST API",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+  "dev": "nodemon src/server.js",
+  "start": "node src/server.js",
+  "db:migrate": "npx prisma migrate deploy",
+  "db:push": "npx prisma db push",
+  "db:seed": "node prisma/seed.js",
+  "db:studio": "npx prisma studio",
+  "db:generate": "npx prisma generate"
+},
+  "keywords": [
+    "blog",
+    "api",
+    "express",
+    "prisma",
+    "postgresql"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
+    "pg": "^8.21.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "prisma": "^7.8.0"
+  }
+}

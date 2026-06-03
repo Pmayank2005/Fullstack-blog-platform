@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Semantic tokens */
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-background-theme: var(--color-bg-base);
+  --color-text-primary-theme: var(--color-text-primary);
+  --color-text-secondary-theme: var(--color-text-secondary);
+  --color-border-theme: var(--color-border-light);
+  --color-glass-surface: var(--color-glass-surface);
+  --color-glass-border: var(--color-glass-border);
+
+  /* Brand Colors — Violet/Indigo Palette mapping for backwards compatibility */
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c084fc;
+  --color-brand-400: var(--color-brand-secondary);
+  --color-brand-500: var(--color-brand-primary);
+  --color-brand-600: var(--color-brand-primary);
+  --color-brand-700: var(--color-brand-secondary);
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+  --color-brand-950: #2e1065;
+
+  /* Font families */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ── Dark Mode (Default) ───────────────────────────────── */
+:root {
+  /* Liquid Glass Dark Mode Palette */
+  --color-bg-base: #09090B;
+  
+  /* Glass Surfaces - Using RGBA for transparency */
+  --color-glass-surface: rgba(24, 24, 27, 0.70);
+  --glass-surface-dark: rgba(24, 24, 27, 0.70);
+  --glass-surface-elevated: rgba(32, 32, 35, 0.80);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-dark: rgba(255, 255, 255, 0.08);
+  
+  /* Brand Colors - Liquid Glass Palette */
+  --color-brand-primary: #8B5CF6;
+  --color-brand-secondary: #818CF8;
+  --color-brand-accent: #C084FC;
+  
+  /* Text Colors */
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #A1A1AA;
+  --color-text-tertiary: #71717A;
+  --color-text-muted: #52525B;
+  
+  /* Background Colors */
+  --color-bg-primary: #09090B;
+  --color-bg-secondary: #09090B;
+  --color-bg-tertiary: rgba(24, 24, 27, 0.70);
+  
+  /* Border Colors */
+  --color-border-light: rgba(139, 92, 246, 0.15);
+  --color-border-medium: rgba(255, 255, 255, 0.08);
+  
+  /* Surface colors for compatibility */
+  --color-surface-50: #FAFAFA;
+  --color-surface-100: #E4E4E7;
+  --color-surface-200: #D4D4D8;
+  --color-surface-300: #A1A1AA;
+  --color-surface-400: #71717A;
+  --color-surface-500: #52525B;
+  --color-surface-700: rgba(139, 92, 246, 0.15);
+  --color-surface-800: rgba(24, 24, 27, 0.70);
+  --color-surface-900: #18181B;
+  --color-surface-950: #09090B;
+
+  /* Accent color */
+  --color-primary: #8B5CF6;
+  --color-secondary: #818CF8;
+  --color-accent: #C084FC;
+}
+
+/* ── Light Mode ────────────────────────────────────────── */
+:root.light {
+  /* Liquid Glass Light Mode Palette */
+  --color-bg-base: #FAFAFF;
+  
+  /* Glass Surfaces - Using RGBA for transparency */
+  --color-glass-surface: rgba(255, 255, 255, 0.70);
+  --glass-surface-light: rgba(255, 255, 255, 0.70);
+  --glass-surface-elevated: rgba(245, 245, 250, 0.80);
+  --color-glass-border: rgba(255, 255, 255, 0.35);
+  --glass-border-light: rgba(255, 255, 255, 0.35);
+  
+  /* Brand Colors - Liquid Glass Palette */
+  --color-brand-primary: #7C3AED;
+  --color-brand-secondary: #6366F1;
+  --color-brand-accent: #A855F7;
+  
+  /* Text Colors */
+  --color-text-primary: #18181B;
+  --color-text-secondary: #52525B;
+  --color-text-tertiary: #71717A;
+  --color-text-muted: #A1A1AA;
+  
+  /* Background Colors */
+  --color-bg-primary: #FAFAFF;
+  --color-bg-secondary: #FAFAFF;
+  --color-bg-tertiary: rgba(255, 255, 255, 0.70);
+  
+  /* Border Colors */
+  --color-border-light: rgba(124, 58, 237, 0.12);
+  --color-border-medium: rgba(255, 255, 255, 0.35);
+  
+  /* Surface colors for compatibility */
+  --color-surface-50: #18181B;
+  --color-surface-100: #27272A;
+  --color-surface-200: #3F3F46;
+  --color-surface-300: #52525B;
+  --color-surface-400: #71717A;
+  --color-surface-500: #A1A1AA;
+  --color-surface-700: rgba(124, 58, 237, 0.12);
+  --color-surface-800: rgba(255, 255, 255, 0.70);
+  --color-surface-900: #FAFAFF;
+  --color-surface-950: #FFFFFF;
+
+  /* Accent color */
+  --color-primary: #7C3AED;
+  --color-secondary: #6366F1;
+  --color-accent: #A855F7;
+}
+
+/* ── Base Styles ───────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* ── Focus Styles ──────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Selection ─────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* ── Skeleton Animation ────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-800) 25%,
+    var(--color-surface-700) 50%,
+    var(--color-surface-800) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+/* ── Fade In Animation ─────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* ── Prose Styles for Blog Content ─────────────────────── */
+.prose {
+  max-width: 72ch;
+  line-height: 1.8;
+}
+
+.prose h2 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-surface-50);
+}
+
+.prose h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-surface-100);
+}
+
+.prose p {
+  margin-bottom: 1.25rem;
+  color: var(--color-surface-200);
+}
+
+.prose ul,
+.prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.25rem;
+  color: var(--color-surface-200);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  background-color: var(--color-surface-800);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-primary);
+}
+
+.prose pre {
+  background-color: var(--color-surface-800);
+  border: 1px solid var(--color-surface-700);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  margin-bottom: 1.25rem;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--color-surface-200);
+}
+
+.prose strong {
+  color: var(--color-surface-50);
+  font-weight: 600;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--color-primary);
+  padding-left: 1rem;
+  margin-bottom: 1.25rem;
+  color: var(--color-surface-300);
+  font-style: italic;
+}

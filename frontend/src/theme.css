@@ -1,0 +1,198 @@
+nav {
+  background-color: var(--color-bg-primary) !important;
+  border-color: var(--glass-border-dark) !important;
+}
+
+:root.light nav {
+  background-color: var(--color-bg-primary) !important;
+  border-color: var(--glass-border-light) !important;
+}
+
+/* ── Card Styling ─────────────────────────────────────── */
+.glass-card,
+[class*="bg-surface-900"],
+[class*="bg-surface-800"] {
+  background-color: var(--color-bg-tertiary) !important;
+  border-color: var(--glass-border-dark) !important;
+  color: var(--color-text-primary) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+:root.light .glass-card,
+:root.light [class*="bg-surface-900"],
+:root.light [class*="bg-surface-800"] {
+  background-color: var(--color-bg-tertiary) !important;
+  border-color: var(--glass-border-light) !important;
+  color: var(--color-text-primary) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* ── Input Styling ────────────────────────────────────── */
+input,
+textarea,
+select {
+  background-color: var(--color-glass-surface) !important;
+  border-color: var(--color-glass-border) !important;
+  color: var(--color-text-primary) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+:root.light input,
+:root.light textarea,
+:root.light select {
+  background-color: var(--color-glass-surface) !important;
+  border-color: var(--color-glass-border) !important;
+  color: var(--color-text-primary) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+input::placeholder,
+textarea::placeholder,
+select::placeholder {
+  color: var(--color-text-muted) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-primary) !important;
+  outline: 2px solid var(--color-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* ── Text Styling ─────────────────────────────────────– */
+.text-surface-50,
+.text-surface-100,
+.text-surface-200 {
+  color: var(--color-text-primary) !important;
+}
+
+.text-surface-300,
+.text-surface-400,
+.text-surface-500 {
+  color: var(--color-text-secondary) !important;
+}
+
+/* ── Border Styling ───────────────────────────────────– */
+[class*="border-surface-700"],
+[class*="border-surface-800"] {
+  border-color: var(--color-glass-border) !important;
+}
+
+:root.light [class*="border-surface-700"],
+:root.light [class*="border-surface-800"] {
+  border-color: var(--color-glass-border) !important;
+}
+
+/* ── Button Styling ───────────────────────────────────– */
+button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ── Toast/Notification Styling ───────────────────────– */
+[data-sonner-toast] {
+  background-color: var(--color-glass-surface) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-glass-border) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+:root.light [data-sonner-toast] {
+  background-color: var(--color-glass-surface) !important;
+  border-color: var(--color-glass-border) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* ── Prose Styling (Markdown) ────────────────────────– */
+.prose {
+  color: var(--color-text-primary);
+}
+
+.prose h2,
+.prose h3,
+.prose strong {
+  color: var(--color-text-primary) !important;
+}
+
+.prose p,
+.prose li {
+  color: var(--color-text-secondary) !important;
+}
+
+.prose a {
+  color: var(--color-primary) !important;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.prose a:hover {
+  color: var(--color-accent) !important;
+}
+
+.prose code {
+  background-color: var(--color-glass-surface) !important;
+  color: var(--color-primary) !important;
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.375rem;
+}
+
+:root.light .prose code {
+  background-color: var(--color-glass-surface) !important;
+}
+
+.prose pre {
+  background-color: var(--color-glass-surface) !important;
+  border-color: var(--color-glass-border) !important;
+  border-radius: 0.75rem;
+}
+
+:root.light .prose pre {
+  background-color: var(--color-glass-surface) !important;
+  border-color: var(--color-glass-border) !important;
+}
+
+.prose blockquote {
+  border-color: var(--color-primary) !important;
+  color: var(--color-text-secondary) !important;
+}
+
+.prose table {
+  border-color: var(--color-glass-border) !important;
+}
+
+:root.light .prose table {
+  border-color: var(--color-glass-border) !important;
+}
+
+/* ── Smooth Transitions ───────────────────────────────– */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* ── Accessibility: Reduce Motion ─────────────────────– */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Avoid transition on transform and opacity for animations */
+.animate-fade-in,
+.animate-slide-up {
+  transition: none;
+}

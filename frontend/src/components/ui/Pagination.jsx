@@ -30,7 +30,7 @@ export default function Pagination({ pagination, onPageChange }) {
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={!hasPrevPage}
-        className="p-2.5 rounded-xl glass-card text-text-secondary-theme hover:text-primary hover:border-primary/50 transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-ring border border-border-theme"
+        className="p-2.5 rounded-xl glass-card text-text-secondary-theme hover:text-[#3B82F6] transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-ring"
         aria-label="Previous page"
       >
         <ChevronLeft className="w-4 h-4" />
@@ -40,7 +40,7 @@ export default function Pagination({ pagination, onPageChange }) {
         <>
           <button
             onClick={() => onPageChange(1)}
-            className="w-10 h-10 rounded-xl text-sm font-medium transition-all glass-card text-text-secondary-theme hover:text-primary hover:border-primary/50 cursor-pointer focus-ring border border-border-theme"
+            className="w-10 h-10 rounded-xl text-sm font-medium transition-all glass-card text-text-secondary-theme hover:text-[#3B82F6] cursor-pointer focus-ring"
           >
             1
           </button>
@@ -56,9 +56,14 @@ export default function Pagination({ pagination, onPageChange }) {
           onClick={() => onPageChange(page)}
           className={`w-10 h-10 rounded-xl text-sm font-medium transition-all cursor-pointer focus-ring ${
             page === currentPage
-              ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20 border border-primary'
-              : 'glass-card text-text-secondary-theme hover:text-primary hover:border-primary/50 border border-border-theme'
+              ? 'text-white'
+              : 'glass-card text-text-secondary-theme hover:text-[#3B82F6]'
           }`}
+          style={page === currentPage ? {
+            background: 'linear-gradient(135deg, #3B82F6, #60A5FA)',
+            boxShadow: '0 4px 16px rgba(59,130,246,0.3), inset 0 1px 0 rgba(255,255,255,0.15)',
+            border: '1px solid rgba(59,130,246,0.4)',
+          } : undefined}
           aria-current={page === currentPage ? 'page' : undefined}
         >
           {page}
@@ -72,7 +77,7 @@ export default function Pagination({ pagination, onPageChange }) {
           )}
           <button
             onClick={() => onPageChange(totalPages)}
-            className="w-10 h-10 rounded-xl text-sm font-medium transition-all glass-card text-text-secondary-theme hover:text-primary hover:border-primary/50 cursor-pointer focus-ring border border-border-theme"
+            className="w-10 h-10 rounded-xl text-sm font-medium transition-all glass-card text-text-secondary-theme hover:text-[#3B82F6] cursor-pointer focus-ring"
           >
             {totalPages}
           </button>
@@ -82,7 +87,7 @@ export default function Pagination({ pagination, onPageChange }) {
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={!hasNextPage}
-        className="p-2.5 rounded-xl glass-card text-text-secondary-theme hover:text-primary hover:border-primary/50 transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-ring border border-border-theme"
+        className="p-2.5 rounded-xl glass-card text-text-secondary-theme hover:text-[#3B82F6] transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-ring"
         aria-label="Next page"
       >
         <ChevronRight className="w-4 h-4" />

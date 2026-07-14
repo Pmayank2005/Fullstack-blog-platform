@@ -83,7 +83,8 @@ export function SinglePostPage() {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center py-20 animate-fade-in">
-        <div className="w-16 h-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-5">
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-5"
+          style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)' }}>
           <Trash2 className="w-8 h-8 text-red-400" />
         </div>
         <h3 className="text-lg font-semibold text-text-primary-theme mb-2">
@@ -120,7 +121,7 @@ export function SinglePostPage() {
       </div>
 
       {/* ── Post Card ──────────────────────────────── */}
-      <div className="glass-card border border-border-theme rounded-2xl overflow-hidden mb-8">
+      <div className="glass-card rounded-2xl overflow-hidden mb-8">
         {/* Header */}
         <div className="p-8">
           <div className="space-y-6">
@@ -132,7 +133,8 @@ export function SinglePostPage() {
             </div>
 
             {/* Meta Info + Actions */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pb-6 border-b border-border-theme">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pb-6"
+              style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
               {/* Author Info */}
               <div className="flex items-center gap-4">
                 <Avatar username={post.author?.username} size="md" />
@@ -195,21 +197,21 @@ export function SinglePostPage() {
                 h5: ({...props}) => <h5 className="text-base font-bold mb-2 text-text-primary-theme" {...props} />,
                 h6: ({...props}) => <h6 className="text-sm font-bold mb-2 text-text-primary-theme" {...props} />,
                 p: ({...props}) => <p className="mb-4 text-text-secondary-theme leading-relaxed" {...props} />,
-                a: ({...props}) => <a className="text-primary hover:text-accent underline" {...props} />,
-                blockquote: ({...props}) => <blockquote className="border-l-4 border-primary pl-4 my-4 text-text-secondary-theme/80 italic" {...props} />,
+                a: ({...props}) => <a className="text-[#3B82F6] hover:text-[#67E8F9] underline" {...props} />,
+                blockquote: ({...props}) => <blockquote className="border-l-4 border-[#3B82F6] pl-4 my-4 text-text-secondary-theme/80 italic" {...props} />,
                 code: ({inline, ...props}) => 
                   inline ? 
-                    <code className="bg-background-theme/50 px-2 py-1 rounded text-sm text-text-secondary-theme font-mono" {...props} /> :
-                    <code className="block bg-background-theme/50 p-4 rounded-lg my-4 text-text-secondary-theme font-mono text-sm overflow-x-auto" {...props} />,
-                pre: ({...props}) => <pre className="bg-background-theme/50 border border-border-theme p-4 rounded-lg my-4 overflow-x-auto" {...props} />,
+                    <code className="px-2 py-1 rounded text-sm text-text-secondary-theme font-mono" style={{ background: 'rgba(59,130,246,0.08)' }} {...props} /> :
+                    <code className="block p-4 rounded-lg my-4 text-text-secondary-theme font-mono text-sm overflow-x-auto" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }} {...props} />,
+                pre: ({...props}) => <pre className="rounded-lg my-4 overflow-x-auto" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', padding: '1rem' }} {...props} />,
                 ul: ({...props}) => <ul className="list-disc list-inside mb-4 text-text-secondary-theme space-y-2" {...props} />,
                 ol: ({...props}) => <ol className="list-decimal list-inside mb-4 text-text-secondary-theme space-y-2" {...props} />,
                 li: ({...props}) => <li className="text-text-secondary-theme" {...props} />,
-                table: ({...props}) => <table className="w-full border-collapse my-4 border border-border-theme" {...props} />,
-                th: ({...props}) => <th className="border border-border-theme px-4 py-2 bg-background-theme/50 text-text-primary-theme font-bold text-left" {...props} />,
-                td: ({...props}) => <td className="border border-border-theme px-4 py-2 text-text-secondary-theme" {...props} />,
+                table: ({...props}) => <table className="w-full border-collapse my-4" style={{ border: '1px solid rgba(255,255,255,0.08)' }} {...props} />,
+                th: ({...props}) => <th className="px-4 py-2 text-text-primary-theme font-bold text-left" style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(59,130,246,0.06)' }} {...props} />,
+                td: ({...props}) => <td className="px-4 py-2 text-text-secondary-theme" style={{ border: '1px solid rgba(255,255,255,0.08)' }} {...props} />,
                 img: ({...props}) => <img className="max-w-full h-auto rounded-lg my-4" {...props} />,
-                hr: () => <hr className="my-6 border-border-theme" />,
+                hr: () => <hr className="my-6" style={{ borderColor: 'rgba(255,255,255,0.08)' }} />,
               }}
             >
               {post.content}
@@ -219,10 +221,11 @@ export function SinglePostPage() {
       </div>
 
       {/* ── Comments Section ─────────────────────── */}
-      <div className="glass-card border border-border-theme rounded-2xl overflow-hidden">
+      <div className="glass-card rounded-2xl overflow-hidden">
         <div className="p-8">
-          <div className="flex items-center gap-2.5 mb-8 pb-6 border-b border-border-theme">
-            <MessageSquare className="w-5 h-5 text-primary" />
+          <div className="flex items-center gap-2.5 mb-8 pb-6"
+            style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+            <MessageSquare className="w-5 h-5 text-[#3B82F6]" />
             <h2 className="text-2xl font-heading font-bold text-text-primary-theme">
               Discussion
             </h2>
@@ -233,7 +236,8 @@ export function SinglePostPage() {
 
           {/* Comment input form */}
           {user ? (
-            <form onSubmit={handleCommentSubmit} className="space-y-4 mb-8 pb-8 border-b border-border-theme">
+            <form onSubmit={handleCommentSubmit} className="space-y-4 mb-8 pb-8"
+              style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
               <div className="flex items-start gap-4">
                 <Avatar username={user?.username} size="md" className="flex-shrink-0" />
                 <div className="flex-1 space-y-3">
@@ -261,10 +265,14 @@ export function SinglePostPage() {
               </div>
             </form>
           ) : (
-            <div className="p-4 bg-background-theme/30 border border-border-theme rounded-lg text-center mb-8">
+            <div className="p-4 rounded-xl text-center mb-8"
+              style={{
+                background: 'rgba(255,255,255,0.04)',
+                border: '1px solid rgba(255,255,255,0.08)',
+              }}>
               <p className="text-sm text-text-secondary-theme">
                 Please{' '}
-                <Link to="/login" className="text-primary hover:underline font-medium">
+                <Link to="/login" className="text-[#3B82F6] hover:underline font-medium">
                   log in
                 </Link>{' '}
                 to join the discussion.
@@ -289,7 +297,19 @@ export function SinglePostPage() {
                 return (
                   <div
                     key={comment.id}
-                    className="flex gap-4 p-4 rounded-xl bg-background-theme/50 border border-border-theme/50 transition-all duration-200 hover:border-primary/30"
+                    className="flex gap-4 p-4 rounded-xl transition-all duration-200"
+                    style={{
+                      background: 'rgba(255,255,255,0.03)',
+                      border: '1px solid rgba(255,255,255,0.06)',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = 'rgba(59,130,246,0.2)';
+                      e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
+                      e.currentTarget.style.background = 'rgba(255,255,255,0.03)';
+                    }}
                   >
                     <Avatar username={comment.author?.username} size="sm" className="flex-shrink-0" />
                     <div className="flex-1 min-w-0">
@@ -299,7 +319,8 @@ export function SinglePostPage() {
                             {comment.author?.username}
                           </span>
                           {comment.author?.id === post.authorId && (
-                            <span className="px-1.5 py-0.5 text-[10px] font-semibold text-primary bg-primary/10 border border-primary/20 rounded">
+                            <span className="px-1.5 py-0.5 text-[10px] font-semibold text-[#3B82F6] rounded"
+                              style={{ background: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.2)' }}>
                               Author
                             </span>
                           )}

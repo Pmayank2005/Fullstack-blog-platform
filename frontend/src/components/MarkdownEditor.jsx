@@ -81,7 +81,11 @@ export function MarkdownEditor({
   return (
     <div className="space-y-5">
       {/* Stats Bar */}
-      <div className="glass-card glass-input border border-border-theme flex items-center justify-between px-5 py-3">
+      <div className="glass-card glass-input flex items-center justify-between px-5 py-3 rounded-xl"
+        style={{
+          background: 'rgba(255,255,255,0.05)',
+          border: '1px solid rgba(255,255,255,0.10)',
+        }}>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 text-xs text-text-secondary-theme font-medium">
             <span className="inline-flex items-center gap-1">
@@ -108,7 +112,11 @@ export function MarkdownEditor({
       {/* Editor Container */}
       <div 
         data-color-mode="dark"
-        className="glass-panel border border-border-theme rounded-2xl overflow-hidden"
+        className="glass-panel rounded-2xl overflow-hidden"
+        style={{
+          background: 'rgba(255,255,255,0.05)',
+          border: '1px solid rgba(255,255,255,0.10)',
+        }}
       >
         <MDEditor
           value={localValue}
@@ -135,10 +143,15 @@ export function MarkdownEditor({
       {/* Live Preview Section */}
       <div className="space-y-3">
         <div className="flex items-center gap-2">
-          <div className="w-1 h-5 bg-gradient-to-b from-primary to-secondary rounded-full" />
+          <div className="w-1 h-5 rounded-full"
+            style={{ background: 'linear-gradient(to bottom, #3B82F6, #60A5FA)' }} />
           <h3 className="text-sm font-bold text-text-secondary-theme uppercase tracking-wide">Preview</h3>
         </div>
-        <div className="prose dark:prose-invert max-w-none glass-panel border border-border-theme rounded-2xl p-6 overflow-auto max-h-96 animate-blur-in">
+        <div className="prose dark:prose-invert max-w-none glass-panel rounded-2xl p-6 overflow-auto max-h-96 animate-blur-in"
+          style={{
+            background: 'rgba(255,255,255,0.05)',
+            border: '1px solid rgba(255,255,255,0.10)',
+          }}>
           <ReactMarkdown 
             remarkPlugins={[remarkGfm]}
             components={{
@@ -149,21 +162,21 @@ export function MarkdownEditor({
               h5: ({...props}) => <h5 className="text-lg font-bold mb-2 text-text-secondary-theme mt-3" {...props} />,
               h6: ({...props}) => <h6 className="text-base font-bold mb-2 text-text-secondary-theme mt-3" {...props} />,
               p: ({...props}) => <p className="mb-4 text-text-secondary-theme leading-relaxed" {...props} />,
-              a: ({...props}) => <a className="text-primary hover:text-accent underline transition-colors" {...props} />,
-              blockquote: ({...props}) => <blockquote className="border-l-4 border-primary pl-4 my-4 text-text-secondary-theme italic bg-primary/10 py-3 px-4 rounded-lg" {...props} />,
+              a: ({...props}) => <a className="text-[#3B82F6] hover:text-[#67E8F9] underline transition-colors" {...props} />,
+              blockquote: ({...props}) => <blockquote className="border-l-4 border-[#3B82F6] pl-4 my-4 text-text-secondary-theme italic rounded-lg py-3 px-4" style={{ background: 'rgba(59,130,246,0.06)' }} {...props} />,
               code: ({inline, ...props}) => 
                 inline ? 
-                  <code className="bg-primary/20 px-2 py-1 rounded text-sm text-primary font-mono border border-primary/30" {...props} /> :
-                  <code className="block glass-panel bg-primary/5 border border-border-theme/40 p-4 rounded-lg my-4 text-text-secondary-theme font-mono text-sm overflow-x-auto" {...props} />,
-              pre: ({...props}) => <pre className="glass-panel bg-primary/5 border border-border-theme/40 p-4 rounded-lg my-4 overflow-x-auto" {...props} />,
+                  <code className="px-2 py-1 rounded text-sm text-[#3B82F6] font-mono" style={{ background: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.2)' }} {...props} /> :
+                  <code className="block p-4 rounded-lg my-4 text-text-secondary-theme font-mono text-sm overflow-x-auto" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }} {...props} />,
+              pre: ({...props}) => <pre className="rounded-lg my-4 overflow-x-auto" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', padding: '1rem' }} {...props} />,
               ul: ({...props}) => <ul className="list-disc list-inside mb-4 text-text-secondary-theme space-y-2 ml-2" {...props} />,
               ol: ({...props}) => <ol className="list-decimal list-inside mb-4 text-text-secondary-theme space-y-2 ml-2" {...props} />,
               li: ({...props}) => <li className="text-text-secondary-theme" {...props} />,
-              table: ({...props}) => <table className="w-full border-collapse my-4 border border-border-theme rounded-lg overflow-hidden" {...props} />,
-              th: ({...props}) => <th className="border border-border-theme px-4 py-2 bg-primary/20 text-primary font-bold text-left" {...props} />,
-              td: ({...props}) => <td className="border border-border-theme px-4 py-2 text-text-secondary-theme" {...props} />,
-              img: ({...props}) => <img className="max-w-full h-auto rounded-lg my-4 border border-border-theme" {...props} />,
-              hr: ({...props}) => <hr className="my-6 border-border-theme" {...props} />,
+              table: ({...props}) => <table className="w-full border-collapse my-4 rounded-lg overflow-hidden" style={{ border: '1px solid rgba(255,255,255,0.08)' }} {...props} />,
+              th: ({...props}) => <th className="px-4 py-2 text-[#3B82F6] font-bold text-left" style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(59,130,246,0.08)' }} {...props} />,
+              td: ({...props}) => <td className="px-4 py-2 text-text-secondary-theme" style={{ border: '1px solid rgba(255,255,255,0.08)' }} {...props} />,
+              img: ({...props}) => <img className="max-w-full h-auto rounded-lg my-4" style={{ border: '1px solid rgba(255,255,255,0.08)' }} {...props} />,
+              hr: ({...props}) => <hr className="my-6" style={{ borderColor: 'rgba(255,255,255,0.08)' }} {...props} />,
             }}
           >
             {localValue || placeholder}
@@ -172,10 +185,14 @@ export function MarkdownEditor({
       </div>
 
       {/* Helper Text */}
-      <div className="flex items-start gap-3 p-4 glass-card border border-border-theme rounded-xl">
+      <div className="flex items-start gap-3 p-4 glass-card rounded-xl"
+        style={{
+          background: 'rgba(255,255,255,0.04)',
+          border: '1px solid rgba(255,255,255,0.08)',
+        }}>
         <span className="text-lg mt-0.5">💡</span>
         <div className="text-xs text-text-secondary-theme leading-relaxed">
-          Supports <code className="text-primary">**bold**</code>, <code className="text-primary">*italic*</code>, <code className="text-primary">`code`</code>, <code className="text-primary">[links](url)</code>, lists, tables, and more. Press <kbd className="text-text-secondary-theme font-mono text-xs">Ctrl+?</kbd> for shortcuts.
+          Supports <code className="text-[#3B82F6]">**bold**</code>, <code className="text-[#3B82F6]">*italic*</code>, <code className="text-[#3B82F6]">`code`</code>, <code className="text-[#3B82F6]">[links](url)</code>, lists, tables, and more. Press <kbd className="text-text-secondary-theme font-mono text-xs">Ctrl+?</kbd> for shortcuts.
         </div>
       </div>
     </div>

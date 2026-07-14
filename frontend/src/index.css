@@ -13,18 +13,18 @@
   --color-glass-surface: var(--color-glass-surface);
   --color-glass-border: var(--color-glass-border);
 
-  /* Brand Colors — Violet/Indigo Palette mapping for backwards compatibility */
-  --color-brand-50: #f5f3ff;
-  --color-brand-100: #ede9fe;
-  --color-brand-200: #ddd6fe;
-  --color-brand-300: #c084fc;
+  /* Brand Colors — Deep Blue / Aqua Palette */
+  --color-brand-50: #e0f4ff;
+  --color-brand-100: #b8e5ff;
+  --color-brand-200: #7ed0ff;
+  --color-brand-300: #60a5fa;
   --color-brand-400: var(--color-brand-secondary);
   --color-brand-500: var(--color-brand-primary);
   --color-brand-600: var(--color-brand-primary);
   --color-brand-700: var(--color-brand-secondary);
-  --color-brand-800: #5b21b6;
-  --color-brand-900: #4c1d95;
-  --color-brand-950: #2e1065;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a5f;
+  --color-brand-950: #0a1929;
 
   /* Font families */
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -32,114 +32,106 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-/* ── Dark Mode (Default) ───────────────────────────────── */
+/* ── Dark Mode (Default) — Deep Ocean ──────────────────── */
 :root {
-  /* Week 2-inspired dark palette */
-  --color-bg-base: #030712;
-  --bg-canvas: radial-gradient(at 0% 0%, rgba(15, 23, 42, 0.9) 0, transparent 50%),
-               radial-gradient(at 100% 0%, rgba(8, 47, 73, 0.8) 0, transparent 50%),
-               radial-gradient(at 50% 100%, rgba(17, 24, 39, 0.9) 0, transparent 50%),
-               #030712;
+  --color-bg-base: #030b18;
+  --bg-canvas: linear-gradient(145deg, #040e1f 0%, #071B3A 25%, #0a2f5a 50%, #0E4E8A 75%, #1876c4 100%);
 
-  /* Glass Surfaces - Using RGBA for transparency */
-  --color-glass-surface: rgba(15, 23, 42, 0.45);
-  --glass-surface-dark: rgba(15, 23, 42, 0.45);
-  --glass-surface-elevated: rgba(17, 24, 39, 0.75);
-  --color-glass-border: rgba(255, 255, 255, 0.08);
+  /* Glass Surfaces */
+  --color-glass-surface: rgba(255, 255, 255, 0.06);
+  --glass-surface-dark: rgba(255, 255, 255, 0.04);
+  --glass-surface-elevated: rgba(255, 255, 255, 0.10);
+  --color-glass-border: rgba(255, 255, 255, 0.10);
   --glass-border-dark: rgba(255, 255, 255, 0.08);
 
-  /* Brand Colors - Week 2 inspired */
-  --color-brand-primary: #06b6d4;
-  --color-brand-secondary: #8b5cf6;
-  --color-brand-accent: #d946ef;
+  /* Brand Colors */
+  --color-brand-primary: #3B82F6;
+  --color-brand-secondary: #60A5FA;
+  --color-brand-accent: #67E8F9;
 
   /* Text Colors */
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #cbd5e1;
-  --color-text-tertiary: #94a3b8;
-  --color-text-muted: #64748b;
+  --color-text-primary: #eaf3ff;
+  --color-text-secondary: #94b8db;
+  --color-text-tertiary: #6d99c4;
+  --color-text-muted: #4a7aaa;
 
   /* Background Colors */
-  --color-bg-primary: #030712;
-  --color-bg-secondary: #0f172a;
-  --color-bg-tertiary: rgba(15, 23, 42, 0.7);
+  --color-bg-primary: #030b18;
+  --color-bg-secondary: #071525;
+  --color-bg-tertiary: rgba(255, 255, 255, 0.05);
 
   /* Border Colors */
-  --color-border-light: rgba(6, 182, 212, 0.2);
+  --color-border-light: rgba(59, 130, 246, 0.18);
   --color-border-medium: rgba(255, 255, 255, 0.08);
 
   /* Surface colors for compatibility */
-  --color-surface-50: #f8fafc;
-  --color-surface-100: #e2e8f0;
-  --color-surface-200: #cbd5e1;
-  --color-surface-300: #94a3b8;
-  --color-surface-400: #64748b;
-  --color-surface-500: #475569;
-  --color-surface-700: rgba(6, 182, 212, 0.2);
-  --color-surface-800: rgba(15, 23, 42, 0.7);
-  --color-surface-900: #111827;
-  --color-surface-950: #030712;
+  --color-surface-50: #eaf3ff;
+  --color-surface-100: #c9dff5;
+  --color-surface-200: #94b8db;
+  --color-surface-300: #6d99c4;
+  --color-surface-400: #4a7aaa;
+  --color-surface-500: #34618f;
+  --color-surface-700: rgba(59, 130, 246, 0.18);
+  --color-surface-800: rgba(255, 255, 255, 0.05);
+  --color-surface-900: #071525;
+  --color-surface-950: #030b18;
 
   /* Accent color */
-  --color-primary: #06b6d4;
-  --color-primary-hover: #0891b2;
-  --color-secondary: #8b5cf6;
-  --color-accent: #d946ef;
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563eb;
+  --color-secondary: #60A5FA;
+  --color-accent: #67E8F9;
 }
 
-/* ── Light Mode ────────────────────────────────────────── */
+/* ── Light Mode — Frosted Sky ─────────────────────────── */
 :root.light {
-  /* Week 2-inspired light palette */
-  --color-bg-base: #f9fafb;
-  --bg-canvas: radial-gradient(at 0% 0%, rgba(243, 244, 246, 1) 0, transparent 50%),
-               radial-gradient(at 100% 0%, rgba(224, 231, 255, 1) 0, transparent 50%),
-               radial-gradient(at 50% 100%, rgba(238, 242, 255, 1) 0, transparent 50%),
-               #f9fafb;
+  --color-bg-base: #eef5ff;
+  --bg-canvas: linear-gradient(145deg, #e4efff 0%, #d0e4ff 30%, #b8d6ff 60%, #a8ccf5 100%);
 
-  /* Glass Surfaces - Using RGBA for transparency */
-  --color-glass-surface: rgba(255, 255, 255, 0.45);
-  --glass-surface-light: rgba(255, 255, 255, 0.45);
-  --glass-surface-elevated: rgba(255, 255, 255, 0.85);
-  --color-glass-border: rgba(255, 255, 255, 0.5);
-  --glass-border-light: rgba(255, 255, 255, 0.5);
+  /* Glass Surfaces */
+  --color-glass-surface: rgba(255, 255, 255, 0.55);
+  --glass-surface-light: rgba(255, 255, 255, 0.55);
+  --glass-surface-elevated: rgba(255, 255, 255, 0.8);
+  --color-glass-border: rgba(255, 255, 255, 0.6);
+  --glass-border-light: rgba(255, 255, 255, 0.6);
 
-  /* Brand Colors - Week 2 inspired */
-  --color-brand-primary: #4f46e5;
-  --color-brand-secondary: #0ea5e9;
-  --color-brand-accent: #8b5cf6;
+  /* Brand Colors */
+  --color-brand-primary: #2563eb;
+  --color-brand-secondary: #3b82f6;
+  --color-brand-accent: #06b6d4;
 
   /* Text Colors */
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-tertiary: #64748b;
-  --color-text-muted: #94a3b8;
+  --color-text-primary: #0a1a33;
+  --color-text-secondary: #34567a;
+  --color-text-tertiary: #4f7a9e;
+  --color-text-muted: #7196b8;
 
   /* Background Colors */
-  --color-bg-primary: #f9fafb;
-  --color-bg-secondary: #f3f4f6;
-  --color-bg-tertiary: rgba(255, 255, 255, 0.85);
+  --color-bg-primary: #eef5ff;
+  --color-bg-secondary: #dfeeff;
+  --color-bg-tertiary: rgba(255, 255, 255, 0.7);
 
   /* Border Colors */
-  --color-border-light: rgba(79, 70, 229, 0.12);
-  --color-border-medium: rgba(255, 255, 255, 0.35);
+  --color-border-light: rgba(37, 99, 235, 0.15);
+  --color-border-medium: rgba(255, 255, 255, 0.5);
 
   /* Surface colors for compatibility */
-  --color-surface-50: #0f172a;
-  --color-surface-100: #1e293b;
-  --color-surface-200: #334155;
-  --color-surface-300: #475569;
-  --color-surface-400: #64748b;
-  --color-surface-500: #94a3b8;
-  --color-surface-700: rgba(79, 70, 229, 0.12);
-  --color-surface-800: rgba(255, 255, 255, 0.85);
-  --color-surface-900: #f8fafc;
+  --color-surface-50: #0a1a33;
+  --color-surface-100: #1a3558;
+  --color-surface-200: #2d4e74;
+  --color-surface-300: #34567a;
+  --color-surface-400: #4f7a9e;
+  --color-surface-500: #7196b8;
+  --color-surface-700: rgba(37, 99, 235, 0.15);
+  --color-surface-800: rgba(255, 255, 255, 0.7);
+  --color-surface-900: #f5faff;
   --color-surface-950: #ffffff;
 
   /* Accent color */
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
-  --color-secondary: #0ea5e9;
-  --color-accent: #8b5cf6;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-secondary: #3b82f6;
+  --color-accent: #06b6d4;
 }
 
 /* ── Base Styles ───────────────────────────────────────── */
@@ -158,29 +150,82 @@ html {
 body {
   font-family: var(--font-sans);
   background: var(--bg-canvas);
+  background-attachment: fixed;
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   min-height: 100vh;
   line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.5s ease, color 0.3s ease;
+  position: relative;
+  letter-spacing: -0.01em;
+}
+
+/* Ambient background glow blobs — enhanced with more orbs */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(130px);
+}
+
+body::before {
+  top: -20%;
+  left: -12%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.18), transparent 70%);
+  animation: ambientDrift1 18s ease-in-out infinite;
+}
+
+body::after {
+  bottom: -20%;
+  right: -12%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(103, 232, 249, 0.12), transparent 70%);
+  animation: ambientDrift2 22s ease-in-out infinite;
+}
+
+/* Ambient glow drift animations */
+@keyframes ambientDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(60px, 30px) scale(1.05); }
+  66% { transform: translate(-40px, 50px) scale(0.95); }
+}
+
+@keyframes ambientDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-50px, -30px) scale(1.08); }
+  66% { transform: translate(40px, -20px) scale(0.97); }
+}
+
+:root.light body::before {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.10), transparent 70%);
+}
+
+:root.light body::after {
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.07), transparent 70%);
 }
 
 /* ── Scrollbar ─────────────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-secondary);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border-light);
-  border-radius: 4px;
+  background: rgba(59, 130, 246, 0.25);
+  border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+  background: rgba(59, 130, 246, 0.45);
 }
 
 /* ── Focus Styles ──────────────────────────────────────── */
@@ -191,7 +236,7 @@ body {
 
 /* ── Selection ─────────────────────────────────────────── */
 ::selection {
-  background-color: var(--color-primary);
+  background-color: rgba(59, 130, 246, 0.35);
   color: white;
 }
 
@@ -208,20 +253,20 @@ body {
 .skeleton {
   background: linear-gradient(
     90deg,
-    var(--color-surface-800) 25%,
-    var(--color-surface-700) 50%,
-    var(--color-surface-800) 75%
+    rgba(59, 130, 246, 0.06) 25%,
+    rgba(59, 130, 246, 0.14) 50%,
+    rgba(59, 130, 246, 0.06) 75%
   );
   background-size: 200% 100%;
-  animation: shimmer 1.5s ease-in-out infinite;
-  border-radius: 0.5rem;
+  animation: shimmer 1.8s ease-in-out infinite;
+  border-radius: 0.75rem;
 }
 
 /* ── Fade In Animation ─────────────────────────────────── */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -230,13 +275,13 @@ body {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.4s ease-out forwards;
+  animation: fadeIn 0.5s ease-out forwards;
 }
 
 /* ── Prose Styles for Blog Content ─────────────────────── */
 .prose {
   max-width: 72ch;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .prose h2 {
@@ -246,6 +291,7 @@ body {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
   color: var(--color-surface-50);
+  letter-spacing: -0.02em;
 }
 
 .prose h3 {
@@ -255,6 +301,7 @@ body {
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   color: var(--color-surface-100);
+  letter-spacing: -0.01em;
 }
 
 .prose p {
@@ -277,7 +324,7 @@ body {
   font-family: var(--font-mono);
   background-color: var(--color-surface-800);
   padding: 0.15rem 0.4rem;
-  border-radius: 0.25rem;
+  border-radius: 0.375rem;
   font-size: 0.875rem;
   color: var(--color-primary);
 }
@@ -285,7 +332,7 @@ body {
 .prose pre {
   background-color: var(--color-surface-800);
   border: 1px solid var(--color-surface-700);
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   padding: 1rem;
   overflow-x: auto;
   margin-bottom: 1.25rem;

@@ -77,7 +77,7 @@ export function CreatePostPage() {
       </Link>
 
       {/* Form Card */}
-      <div className="glass-card border border-border-theme rounded-2xl p-6 sm:p-8">
+      <div className="glass-card rounded-2xl p-6 sm:p-8">
         <h1 className="text-2xl sm:text-3xl font-heading font-bold text-text-primary-theme mb-6">
           Create New Post
         </h1>

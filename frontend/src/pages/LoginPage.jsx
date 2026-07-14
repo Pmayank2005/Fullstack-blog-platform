@@ -40,8 +40,16 @@ export function LoginPage() {
   };
 
   return (
-    <div className="glass-card border border-border-theme rounded-2xl shadow-2xl shadow-black/20 p-8">
-      <h1 className="text-2xl font-heading font-bold text-text-primary-theme text-center mb-1">
+    <div className="glass-card rounded-3xl p-8 sm:p-10"
+      style={{
+        background: 'rgba(255,255,255,0.06)',
+        border: '1px solid rgba(255,255,255,0.10)',
+        boxShadow: '0 20px 60px rgba(0,0,0,0.20), 0 0 0 0.5px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.08)',
+        backdropFilter: 'blur(32px) saturate(1.6)',
+        WebkitBackdropFilter: 'blur(32px) saturate(1.6)',
+      }}>
+      <h1 className="text-2xl font-heading font-bold text-text-primary-theme text-center mb-1"
+        style={{ letterSpacing: '-0.02em' }}>
         Welcome Back
       </h1>
       <p className="text-center text-text-secondary-theme mb-8 text-sm">
@@ -90,7 +98,7 @@ export function LoginPage() {
         Don&apos;t have an account?{' '}
         <Link
           to="/register"
-          className="text-primary hover:text-accent font-medium transition-colors"
+          className="text-[#3B82F6] hover:text-[#67E8F9] font-semibold transition-colors"
         >
           Sign up
         </Link>

@@ -13,7 +13,10 @@ export default function Avatar({ username, avatar, size = 'md', className = '' }
       <img
         src={avatar}
         alt={username}
-        className={`${sizeMap[size]} rounded-full object-cover ring-2 ring-border-theme ${className}`}
+        className={`${sizeMap[size]} rounded-full object-cover ${className}`}
+        style={{
+          boxShadow: '0 0 0 2px rgba(59,130,246,0.2), 0 4px 12px rgba(0,0,0,0.15)',
+        }}
       />
     );
   }
@@ -23,11 +26,13 @@ export default function Avatar({ username, avatar, size = 'md', className = '' }
       className={`
         ${sizeMap[size]}
         rounded-full flex items-center justify-center
-        bg-gradient-to-br from-primary to-secondary
         text-white font-semibold
-        ring-2 ring-border-theme
         ${className}
       `}
+      style={{
+        background: 'linear-gradient(135deg, #3B82F6, #60A5FA)',
+        boxShadow: '0 0 0 2px rgba(59,130,246,0.2), 0 4px 12px rgba(59,130,246,0.25)',
+      }}
     >
       {getInitials(username)}
     </div>

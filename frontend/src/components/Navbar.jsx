@@ -14,7 +14,7 @@ export function Navbar() {
   const handleLogout = () => {
     logout();
     toast.success('Logged out successfully');
-    navigate('/login');
+    navigate('/');
   };
 
   return (
@@ -23,7 +23,7 @@ export function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* ── Brand Logo ──────────────────────────── */}
           <Link
-            to="/"
+            to="/posts"
             className="flex items-center gap-2.5 group hover-float"
           >
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg shadow-primary/20 group-hover:shadow-primary/30 transition-shadow duration-300">

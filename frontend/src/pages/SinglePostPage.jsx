@@ -42,7 +42,7 @@ export function SinglePostPage() {
 
     try {
       await deletePost.mutateAsync(id);
-      navigate('/');
+      navigate('/posts');
     } catch {
       // Error toast is handled by the hook
     }
@@ -94,7 +94,7 @@ export function SinglePostPage() {
             ? 'This post may have been deleted or never existed.'
             : 'Something went wrong while loading this post.'}
         </p>
-        <Link to="/">
+        <Link to="/posts">
           <Button variant="secondary">
             <ArrowLeft className="w-4 h-4" />
             Back to Posts
@@ -111,7 +111,7 @@ export function SinglePostPage() {
       {/* ── Back Link ──────────────────────────────── */}
       <div className="mb-8">
         <Link
-          to="/"
+          to="/posts"
           className="inline-flex items-center gap-2 text-sm text-text-secondary-theme hover:text-text-primary-theme transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />

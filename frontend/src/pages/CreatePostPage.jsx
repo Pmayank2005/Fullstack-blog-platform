@@ -69,7 +69,7 @@ export function CreatePostPage() {
     <div className="w-full max-w-4xl mx-auto animate-fade-in px-0">
       {/* Back Link */}
       <Link
-        to="/"
+        to="/posts"
         className="inline-flex items-center gap-2 text-sm text-text-secondary-theme hover:text-text-primary-theme mb-6 transition-colors group"
       >
         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
@@ -125,7 +125,7 @@ export function CreatePostPage() {
             <Button
               type="button"
               variant="secondary"
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/posts')}
               className="flex-1 sm:flex-initial"
               size="lg"
             >

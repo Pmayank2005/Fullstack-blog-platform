@@ -58,7 +58,7 @@ export function RegisterPage() {
         password: formData.password,
       });
       toast.success('Account created successfully!');
-      navigate('/');
+      navigate('/posts');
     } catch (error) {
       toast.error(getErrorMessage(error));
     } finally {

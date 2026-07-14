@@ -31,7 +31,7 @@ export function LoginPage() {
     try {
       await login(formData);
       toast.success('Welcome back!');
-      navigate('/');
+      navigate('/posts');
     } catch (error) {
       toast.error(getErrorMessage(error));
     } finally {

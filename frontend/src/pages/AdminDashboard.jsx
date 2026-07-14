@@ -74,7 +74,7 @@ export function AdminDashboard() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center gap-3">
             <Link
-              to="/"
+              to="/posts"
               className="inline-flex items-center gap-2 text-text-secondary-theme hover:text-primary transition-colors hover-float focus-ring p-1 rounded"
             >
               <ArrowLeft className="w-4 h-4" />

@@ -98,7 +98,7 @@ export function EditPostPage() {
         <p className="text-text-secondary-theme mb-6">
           This post could not be loaded for editing.
         </p>
-        <Link to="/">
+        <Link to="/posts">
           <Button variant="secondary">
             <ArrowLeft className="w-4 h-4" />
             Back to Posts

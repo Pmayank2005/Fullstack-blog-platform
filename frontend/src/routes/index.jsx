@@ -4,6 +4,9 @@ import { ProtectedAdminRoute } from './ProtectedAdminRoute';
 import { MainLayout } from '../layouts/MainLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
 
+// Landing Page (Public)
+import { LandingPage } from '../pages/LandingPage';
+
 // Auth Pages
 import { LoginPage } from '../pages/LoginPage';
 import { RegisterPage } from '../pages/RegisterPage';
@@ -21,6 +24,9 @@ export function Routes() {
   return (
     <BrowserRouter>
       <ReactRoutes>
+        {/* ── Landing Page (Public) ─────────────────── */}
+        <Route path="/" element={<LandingPage />} />
+
         {/* ── Auth Routes (Public) ──────────────────── */}
         <Route element={<AuthLayout />}>
           <Route
@@ -44,7 +50,7 @@ export function Routes() {
         {/* ── Main Routes (Protected) ───────────────── */}
         <Route element={<MainLayout />}>
           <Route
-            path="/"
+            path="/posts"
             element={
               <ProtectedRoute>
                 <PostsPage />

@@ -26,7 +26,7 @@ export function PublicRoute({ children }) {
   const { isAuthenticated, isLoading } = useAuth();
 
   if (isLoading) return <AuthSpinner />;
-  if (isAuthenticated) return <Navigate to="/" replace />;
+  if (isAuthenticated) return <Navigate to="/posts" replace />;
 
   return children;
 }

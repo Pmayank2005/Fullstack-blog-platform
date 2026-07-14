@@ -19,7 +19,7 @@ export function ProtectedAdminRoute({ children }) {
 
   if (isLoading) return <AuthSpinner />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (!isAdmin) return <Navigate to="/" replace />;
+  if (!isAdmin) return <Navigate to="/posts" replace />;
 
   return children;
 }
